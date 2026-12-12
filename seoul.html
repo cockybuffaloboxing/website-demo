@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocky Buffalo Seoul — seoul.cockybuffalo.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" title="Choose Location">
+        <img src="logo.png" alt="Cocky Buffalo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">Cocky Buffalo</span>
+          <span class="brand-sub">Seoul • Korea</span>
+        </span>
+      </a>
+
+      <!-- ONLY 3 TABS: Classes, Events, Contact -->
+      <ul class="main-nav">
+        <li>
+          <a href="#classes" class="active"><span data-i18n="nav_classes">클래스</span> <span class="chevron">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="#classes" onclick="switchTab('classes', 'programs')" data-i18n="nav_programs">프로그램</a></li>
+            <li><a href="#classes" onclick="switchTab('classes', 'schedule')" data-i18n="nav_schedule">시간표</a></li>
+            <li><a href="#classes" onclick="switchTab('classes', 'coaches')" data-i18n="nav_coaches">코치진</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#events"><span data-i18n="nav_events">이벤트</span> <span class="chevron">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="#events" onclick="switchTab('events', 'upcoming')" data-i18n="nav_upcoming">예정된 이벤트</a></li>
+            <li><a href="#events" onclick="switchTab('events', 'media')" data-i18n="nav_media">미디어</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact" data-i18n="nav_contact">문의하기</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <!-- Quick 1-click Branch Switcher -->
+        <a href="hcmc.html" class="loc-switch" title="Switch to Ho Chi Minh City branch">📍 SEOUL ⇄ HCMC</a>
+
+        <!-- SEOUL: KR / EN ONLY -->
+        <div class="lang-pill">
+          <button class="lang-btn active" data-lang="kr" onclick="setLang('kr')">KR</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+
+        <a href="#contact" class="btn btn-ice btn-sm" data-i18n="cta_trial">무료 체험 예약</a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li>
+          <a href="#classes" data-i18n="nav_classes">클래스</a>
+          <ul class="mobile-sub">
+            <li><a href="#classes" onclick="switchTab('classes', 'programs')" data-i18n="nav_programs">프로그램</a></li>
+            <li><a href="#classes" onclick="switchTab('classes', 'schedule')" data-i18n="nav_schedule">시간표</a></li>
+            <li><a href="#classes" onclick="switchTab('classes', 'coaches')" data-i18n="nav_coaches">코치진</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#events" data-i18n="nav_events">이벤트</a>
+          <ul class="mobile-sub">
+            <li><a href="#events" onclick="switchTab('events', 'upcoming')" data-i18n="nav_upcoming">예정된 이벤트</a></li>
+            <li><a href="#events" onclick="switchTab('events', 'media')" data-i18n="nav_media">미디어</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact" data-i18n="nav_contact">문의하기</a></li>
+      </ul>
+      <div class="mobile-controls">
+        <a href="hcmc.html" class="loc-switch">📍 SEOUL ⇄ HCMC</a>
+        <div class="lang-pill">
+          <button class="lang-btn active" data-lang="kr" onclick="setLang('kr')">KR</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow" id="heroEyebrow">코키버팔로 • 서울 지점</div>
+          <h1>
+            <span data-i18n="hero_h1_1">챔피언처럼 훈련하라.</span>
+            <span class="tone-ice" data-i18n="hero_h1_2">모든 운동이 승리입니다.</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">국제 규격의 복싱 스튜디오에서 체계적인 프로그램, 유연한 시간표, 프로 코치진과 함께하세요.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-ice" data-i18n="hero_cta_1">무료 체험 신청</a>
+            <a href="#classes" class="btn btn-ghost" data-i18n="hero_cta_2">클래스 보기</a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-pill"><span class="stage-dot"></span> <span data-i18n="stage_pill">Boxing Studio • Live Training</span></div>
+          <div class="stage-center">
+            <div class="stage-ring">▶</div>
+            <div class="stage-caption" data-i18n="stage_cap">스튜디오 영상 / 사진 공간</div>
+          </div>
+          <div class="stage-footer">
+            <div class="stage-stat">
+              <strong>07:00 – 22:00</strong>
+              <span data-i18n="hours_label">매일 운영</span>
+            </div>
+            <div class="stage-stat" style="text-align: right;">
+              <strong>SEOUL STUDIO</strong>
+              <span data-i18n="hotline_label">문의 전화</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: CLASSES (프로그램 • 시간표 • 코치진) -->
+  <section class="section-light" id="classes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-line" data-i18n="sec1_eye">01 / Classes</div>
+          <h2 class="section-title" data-i18n="sec1_title">복싱 클래스</h2>
+        </div>
+
+        <div class="pill-tabs" role="tablist">
+          <button class="pill-tab active" data-group="classes" data-tab="programs" onclick="switchTab('classes', 'programs')" data-i18n="tab_programs">프로그램</button>
+          <button class="pill-tab" data-group="classes" data-tab="schedule" onclick="switchTab('classes', 'schedule')" data-i18n="tab_schedule">시간표</button>
+          <button class="pill-tab" data-group="classes" data-tab="coaches" onclick="switchTab('classes', 'coaches')" data-i18n="tab_coaches">코치진</button>
+        </div>
+      </div>
+
+      <!-- Programs -->
+      <div class="tab-panel active" id="panel-classes-programs">
+        <div class="cards-3">
+          <div class="class-card" onclick="location.href='#contact'">
+            <div class="card-top">
+              <span class="tier-chip" data-i18n="c1_tier">입문 • 60분</span>
+              <span class="tap-badge">SEOUL</span>
+            </div>
+            <div class="card-bottom">
+              <div class="meta" data-i18n="c1_meta">초보자 100% 환영</div>
+              <h3 data-i18n="c1_title">복싱 베이직</h3>
+              <p data-i18n="c1_desc">기본 자세, 스텝(풋워크), 정확한 펀치 폼과 샌드백 트레이닝을 기초부터 배웁니다.</p>
+              <span class="card-cta" data-i18n="card_cta">체험 신청하기 →</span>
+            </div>
+          </div>
+
+          <div class="class-card" onclick="location.href='#contact'">
+            <div class="card-top">
+              <span class="tier-chip" data-i18n="c2_tier">중급 • 75분</span>
+              <span class="tap-badge">SEOUL</span>
+            </div>
+            <div class="card-bottom">
+              <div class="meta" data-i18n="c2_meta">테크닉 • 미트 • 스파링</div>
+              <h3 data-i18n="c2_title">테크니컬 복싱</h3>
+              <p data-i18n="c2_desc">스피드 콤비네이션, 디펜스, 코치 미트 트레이닝 및 안전한 스파링 클래스입니다.</p>
+              <span class="card-cta" data-i18n="card_cta">체험 신청하기 →</span>
+            </div>
+          </div>
+
+          <div class="class-card" onclick="location.href='#contact'">
+            <div class="card-top">
+              <span class="tier-chip" data-i18n="c3_tier">퍼스널 • 1:1 PT</span>
+              <span class="tap-badge">SEOUL</span>
+            </div>
+            <div class="card-bottom">
+              <div class="meta" data-i18n="c3_meta">맞춤형 집중 트레이닝</div>
+              <h3 data-i18n="c3_title">1:1 프라이빗 PT</h3>
+              <p data-i18n="c3_desc">다이어트, 체력 강화, 시합 준비까지 개인 목표에 맞춘 1:1 전담 코칭 프로그램입니다.</p>
+              <span class="card-cta" data-i18n="card_cta">체험 신청하기 →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule -->
+      <div class="tab-panel" id="panel-classes-schedule">
+        <div class="schedule-box">
+          <div class="schedule-row">
+            <div class="sch-time">08:00 – 09:00</div>
+            <div class="sch-name"><strong data-i18n="c1_title">복싱 베이직</strong><span>Morning Boxing • Coach Kim</span></div>
+            <div class="sch-days">Mon • Wed • Fri</div>
+            <a href="#contact" class="btn btn-sm" style="background: #0a0f17; color: #fff;" data-i18n="sch_book">예약</a>
+          </div>
+          <div class="schedule-row">
+            <div class="sch-time">19:00 – 20:00</div>
+            <div class="sch-name"><strong data-i18n="c1_title">복싱 베이직</strong><span>Evening Class • Coach Park</span></div>
+            <div class="sch-days">Mon – Fri</div>
+            <a href="#contact" class="btn btn-sm" style="background: #0a0f17; color: #fff;" data-i18n="sch_book">예약</a>
+          </div>
+          <div class="schedule-row">
+            <div class="sch-time">20:15 – 21:30</div>
+            <div class="sch-name"><strong data-i18n="c2_title">테크니컬 복싱</strong><span>Pad Work &amp; Sparring • Head Coach</span></div>
+            <div class="sch-days">Tue • Thu • Sat</div>
+            <a href="#contact" class="btn btn-sm" style="background: #0a0f17; color: #fff;" data-i18n="sch_book">예약</a>
+          </div>
+          <div class="schedule-row">
+            <div class="sch-time">07:00 – 22:00</div>
+            <div class="sch-name"><strong data-i18n="c3_title">1:1 프라이빗 PT</strong><span>By Appointment • Private Session</span></div>
+            <div class="sch-days">Daily</div>
+            <a href="#contact" class="btn btn-sm" style="background: #0a0f17; color: #fff;" data-i18n="sch_book">예약</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coaches -->
+      <div class="tab-panel" id="panel-classes-coaches">
+        <div class="cards-3">
+          <div class="coach-card">
+            <div class="coach-visual"><span class="coach-role-pill">Head Coach</span></div>
+            <div class="coach-body">
+              <h3 data-i18n="coach1_title">헤드 코치</h3>
+              <p data-i18n="coach1_desc">10년 이상의 프로 선수 지도 경력과 국제 기준의 복싱 커리큘럼을 총괄합니다.</p>
+            </div>
+          </div>
+          <div class="coach-card">
+            <div class="coach-visual"><span class="coach-role-pill">Boxing Coach</span></div>
+            <div class="coach-body">
+              <h3 data-i18n="coach2_title">복싱 코치</h3>
+              <p data-i18n="coach2_desc">입문자 맞춤 자세 교정부터 정교한 풋워크와 실전 기술까지 세심하게 지도합니다.</p>
+            </div>
+          </div>
+          <div class="coach-card">
+            <div class="coach-visual"><span class="coach-role-pill">PT &amp; Conditioning</span></div>
+            <div class="coach-body">
+              <h3 data-i18n="coach3_title">컨디셔닝 &amp; PT 코치</h3>
+              <p data-i18n="coach3_desc">폭발적인 체력 향상과 체형 관리를 위한 맞춤형 1:1 트레이닝을 제공합니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EVENTS & MEDIA -->
+  <section class="section-dark" id="events">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-line" data-i18n="sec2_eye">02 / Events &amp; Media</div>
+          <h2 class="section-title" data-i18n="sec2_title">이벤트 &amp; 미디어</h2>
+        </div>
+        <div class="pill-tabs" role="tablist">
+          <button class="pill-tab active" data-group="events" data-tab="upcoming" onclick="switchTab('events', 'upcoming')" data-i18n="tab_upcoming">예정된 이벤트</button>
+          <button class="pill-tab" data-group="events" data-tab="media" onclick="switchTab('events', 'media')" data-i18n="tab_media">미디어</button>
+        </div>
+      </div>
+
+      <div class="tab-panel active" id="panel-events-upcoming">
+        <div class="cards-2">
+          <div class="event-card featured">
+            <div>
+              <span class="event-pill" data-i18n="ev1_pill">스페셜 매치</span>
+              <h3 data-i18n="ev1_title">코키버팔로 파이트 나이트</h3>
+              <p data-i18n="ev1_desc">국내외 정상급 프로 복서들이 펼치는 코키버팔로 공식 복싱 대회입니다.</p>
+            </div>
+            <a href="#contact" class="btn btn-ice" style="align-self: flex-start;" data-i18n="ev1_cta">이벤트 자세히 보기</a>
+          </div>
+          <div class="event-card">
+            <div>
+              <span class="event-pill" data-i18n="ev2_pill">월간 커뮤니티</span>
+              <h3 data-i18n="ev2_title">커뮤니티 스파링 &amp; 워크숍</h3>
+              <p data-i18n="ev2_desc">회원들과 복싱 팬들이 함께 기술을 교류하는 오픈 트레이닝 이벤트입니다.</p>
+            </div>
+            <a href="#contact" class="btn btn-ghost" style="align-self: flex-start;" data-i18n="ev2_cta">참가 신청하기</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-events-media">
+        <div class="cards-3">
+          <div class="media-card">
+            <div class="media-thumb"><div class="play-circle">▶</div></div>
+            <div class="media-body">
+              <h3 data-i18n="m1_title">이벤트 하이라이트</h3>
+              <p data-i18n="m1_desc">파이트 나이트 경기 영상과 링사이드의 뜨거운 현장을 만나보세요.</p>
+            </div>
+          </div>
+          <div class="media-card">
+            <div class="media-thumb"><div class="play-circle">◎</div></div>
+            <div class="media-body">
+              <h3 data-i18n="m2_title">포토 갤러리</h3>
+              <p data-i18n="m2_desc">코키버팔로 공식 대회와 이벤트의 생생한 순간을 담은 사진 아카이브입니다.</p>
+            </div>
+          </div>
+          <div class="media-card">
+            <div class="media-thumb"><div class="play-circle">▶</div></div>
+            <div class="media-body">
+              <h3 data-i18n="m3_title">스튜디오 트레이닝</h3>
+              <p data-i18n="m3_desc">미트 트레이닝, 샌드백 세션 등 활기찬 스튜디오 일상 클립입니다.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CONTACT (KAKAOTALK + Instagram / Facebook / YouTube) -->
+  <section class="section-dark" id="contact" style="padding-top: 20px;">
+    <div class="container">
+      <div class="contact-shell">
+        <div>
+          <div class="eyebrow-line" data-i18n="sec3_eye">03 / Contact</div>
+          <h2 class="section-title" data-i18n="sec3_title">문의 및 체험 예약</h2>
+          <p style="color: var(--muted); margin-top: 12px; font-size: 14.5px; max-width: 430px;" data-i18n="sec3_desc">카카오톡으로 바로 상담하거나 아래 양식을 남겨주시면 빠르게 안내해 드립니다.</p>
+
+          <ul class="info-list">
+            <li><strong data-i18n="addr_label">위치:</strong> Seoul, South Korea</li>
+            <li><strong data-i18n="hours_short">운영 시간:</strong> 07:00 – 22:00</li>
+          </ul>
+
+          <!-- KakaoTalk Direct Chat for Korea -->
+          <div class="direct-chat-row">
+            <a href="https://pf.kakao.com/" target="_blank" class="btn btn-kakao" data-i18n="chat_kakao">카카오톡 1:1 상담</a>
+          </div>
+
+          <!-- Socials -->
+          <div class="social-row">
+            <a href="#" class="social-pill">Instagram</a>
+            <a href="#" class="social-pill">Facebook</a>
+            <a href="#" class="social-pill">YouTube</a>
+          </div>
+        </div>
+
+        <form class="form-box" onsubmit="event.preventDefault(); alert('서울 지점 체험 신청이 접수되었습니다 (demo).');">
+          <input type="text" data-i18n-placeholder="f_name" placeholder="성함" required />
+          <input type="tel" data-i18n-placeholder="f_phone" placeholder="연락처" required />
+          <select>
+            <option>복싱 베이직 / Fundamentals</option>
+            <option>테크니컬 복싱 / Technical</option>
+            <option>1:1 프라이빗 PT</option>
+          </select>
+          <button type="submit" class="btn btn-ice" style="width: 100%; padding: 15px;" data-i18n="f_submit">무료 체험 신청하기</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <img src="logo.png" alt="Cocky Buffalo" class="brand-logo" />
+          <span class="brand-text">
+            <span class="brand-name">Cocky Buffalo</span>
+            <span class="brand-sub">seoul.cockybuffalo.com</span>
+          </span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="#classes" data-i18n="nav_classes">클래스</a></li>
+          <li><a href="#events" data-i18n="nav_events">이벤트</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">문의하기</a></li>
+          <li><a href="hcmc.html">📍 HCMC Branch</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Cocky Buffalo — Seoul.</span>
+        <span>Instagram • Facebook • YouTube • KakaoTalk</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="branch.js"></script>
+  <script>initBranchPage('seoul', 'kr');</script>
+</body>
+</html>

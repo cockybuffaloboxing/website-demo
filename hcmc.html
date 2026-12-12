@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cocky Buffalo HCMC — hcmc.cockybuffalo.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand" title="Quay lại chọn chi nhánh">
+        <img src="logo.png" alt="Cocky Buffalo" class="brand-logo" />
+        <span class="brand-text">
+          <span class="brand-name">Cocky Buffalo</span>
+          <span class="brand-sub">HCMC • Vietnam</span>
+        </span>
+      </a>
+
+      <!-- ONLY 3 TABS: Classes, Events, Contact -->
+      <ul class="main-nav">
+        <li>
+          <a href="#classes" class="active"><span data-i18n="nav_classes">Classes</span> <span class="chevron">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="#classes" onclick="switchTab('classes', 'programs')" data-i18n="nav_programs">Chương trình tập</a></li>
+            <li><a href="#classes" onclick="switchTab('classes', 'schedule')" data-i18n="nav_schedule">Lịch tập</a></li>
+            <li><a href="#classes" onclick="switchTab('classes', 'coaches')" data-i18n="nav_coaches">Huấn luyện viên</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#events"><span data-i18n="nav_events">Sự kiện</span> <span class="chevron">▾</span></a>
+          <ul class="dropdown">
+            <li><a href="#events" onclick="switchTab('events', 'upcoming')" data-i18n="nav_upcoming">Sự kiện sắp tới</a></li>
+            <li><a href="#events" onclick="switchTab('events', 'media')" data-i18n="nav_media">Media</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <!-- Quick 1-click Branch Switcher -->
+        <a href="seoul.html" class="loc-switch" title="Chuyển nhanh sang chi nhánh Seoul">📍 HCMC ⇄ SEOUL</a>
+
+        <!-- HCMC: VI / EN / KR -->
+        <div class="lang-pill">
+          <button class="lang-btn active" data-lang="vi" onclick="setLang('vi')">VI</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="kr" onclick="setLang('kr')">KR</button>
+        </div>
+
+        <a href="#contact" class="btn btn-ice btn-sm" data-i18n="cta_trial">Tập thử miễn phí</a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+
+    <nav class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li>
+          <a href="#classes" data-i18n="nav_classes">Classes</a>
+          <ul class="mobile-sub">
+            <li><a href="#classes" onclick="switchTab('classes', 'programs')" data-i18n="nav_programs">Chương trình tập</a></li>
+            <li><a href="#classes" onclick="switchTab('classes', 'schedule')" data-i18n="nav_schedule">Lịch tập</a></li>
+            <li><a href="#classes" onclick="switchTab('classes', 'coaches')" data-i18n="nav_coaches">Huấn luyện viên</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#events" data-i18n="nav_events">Sự kiện</a>
+          <ul class="mobile-sub">
+            <li><a href="#events" onclick="switchTab('events', 'upcoming')" data-i18n="nav_upcoming">Sự kiện sắp tới</a></li>
+            <li><a href="#events" onclick="switchTab('events', 'media')" data-i18n="nav_media">Media</a></li>
+          </ul>
+        </li>
+        <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
+      </ul>
+      <div class="mobile-controls">
+        <a href="seoul.html" class="loc-switch">📍 HCMC ⇄ SEOUL</a>
+        <div class="lang-pill">
+          <button class="lang-btn active" data-lang="vi" onclick="setLang('vi')">VI</button>
+          <button class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" data-lang="kr" onclick="setLang('kr')">KR</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow" id="heroEyebrow">Cocky Buffalo • TP. Hồ Chí Minh</div>
+          <h1>
+            <span data-i18n="hero_h1_1">Tập như nhà vô địch.</span>
+            <span class="tone-ice" data-i18n="hero_h1_2">Mỗi buổi tập là một chiến thắng.</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">Không gian Boxing chuẩn quốc tế với chương trình tập bài bản, lịch tập linh hoạt và đội ngũ huấn luyện viên chuyên nghiệp.</p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-ice" data-i18n="hero_cta_1">Đặt lịch tập thử</a>
+            <a href="#classes" class="btn btn-ghost" data-i18n="hero_cta_2">Xem lịch &amp; lớp tập</a>
+          </div>
+        </div>
+
+        <div class="hero-stage">
+          <div class="stage-pill"><span class="stage-dot"></span> <span data-i18n="stage_pill">Boxing Studio • Live Training</span></div>
+          <div class="stage-center">
+            <div class="stage-ring">▶</div>
+            <div class="stage-caption" data-i18n="stage_cap">Không gian video / ảnh phòng tập của bạn</div>
+          </div>
+          <div class="stage-footer">
+            <div class="stage-stat">
+              <strong>06:00 – 21:00</strong>
+              <span data-i18n="hours_label">Mở cửa mỗi ngày</span>
+            </div>
+            <div class="stage-stat" style="text-align: right;">
+              <strong>0915.762.251</strong>
+              <span data-i18n="hotline_label">Hotline tư vấn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: CLASSES (Chương trình tập • Lịch tập • Huấn luyện viên) -->
+  <section class="section-light" id="classes">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-line" data-i18n="sec1_eye">01 / Classes</div>
+          <h2 class="section-title" data-i18n="sec1_title">Lớp tập Boxing</h2>
+        </div>
+
+        <div class="pill-tabs" role="tablist">
+          <button class="pill-tab active" data-group="classes" data-tab="programs" onclick="switchTab('classes', 'programs')" data-i18n="tab_programs">Chương trình tập</button>
+          <button class="pill-tab" data-group="classes" data-tab="schedule" onclick="switchTab('classes', 'schedule')" data-i18n="tab_schedule">Lịch tập</button>
+          <button class="pill-tab" data-group="classes" data-tab="coaches" onclick="switchTab('classes', 'coaches')" data-i18n="tab_coaches">Huấn luyện viên</button>
+        </div>
+      </div>
+
+      <!-- Programs -->
+      <div class="tab-panel active" id="panel-classes-programs">
+        <div class="cards-3">
+          <div class="class-card" onclick="location.href='#contact'">
+            <div class="card-top">
+              <span class="tier-chip" data-i18n="c1_tier">Beginner • 60 phút</span>
+              <span class="tap-badge">HCMC</span>
+            </div>
+            <div class="card-bottom">
+              <div class="meta" data-i18n="c1_meta">Phù hợp người mới 100%</div>
+              <h3 data-i18n="c1_title">Boxing Cơ Bản</h3>
+              <p data-i18n="c1_desc">Xây dựng tư thế chuẩn, di chuyển linh hoạt và kỹ thuật đấm bao cát đúng lực ngay từ buổi đầu.</p>
+              <span class="card-cta" data-i18n="card_cta">Đặt lịch học thử →</span>
+            </div>
+          </div>
+
+          <div class="class-card" onclick="location.href='#contact'">
+            <div class="card-top">
+              <span class="tier-chip" data-i18n="c2_tier">Intermediate • 75 phút</span>
+              <span class="tap-badge">HCMC</span>
+            </div>
+            <div class="card-bottom">
+              <div class="meta" data-i18n="c2_meta">Kỹ thuật • Phản xạ • Đấu tập</div>
+              <h3 data-i18n="c2_title">Boxing Nâng Cao</h3>
+              <p data-i18n="c2_desc">Phối hợp combo tốc độ, phòng thủ phản công, tập đích cùng HLV và sparring có kiểm soát.</p>
+              <span class="card-cta" data-i18n="card_cta">Đặt lịch học thử →</span>
+            </div>
+          </div>
+
+          <div class="class-card" onclick="location.href='#contact'">
+            <div class="card-top">
+              <span class="tier-chip" data-i18n="c3_tier">Personal • 1 kèm 1</span>
+              <span class="tap-badge">HCMC</span>
+            </div>
+            <div class="card-bottom">
+              <div class="meta" data-i18n="c3_meta">Giáo án cá nhân hóa</div>
+              <h3 data-i18n="c3_title">Boxing PT 1-1</h3>
+              <p data-i18n="c3_desc">Lịch tập linh hoạt theo thời gian riêng, tối ưu đốt mỡ, tăng thể lực hoặc luyện thi đấu.</p>
+              <span class="card-cta" data-i18n="card_cta">Đặt lịch học thử →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Schedule -->
+      <div class="tab-panel" id="panel-classes-schedule">
+        <div class="schedule-box">
+          <div class="schedule-row">
+            <div class="sch-time">07:00 – 08:00</div>
+            <div class="sch-name"><strong data-i18n="c1_title">Boxing Cơ Bản</strong><span>Morning Energy • Coach Minh</span></div>
+            <div class="sch-days">Mon • Wed • Fri</div>
+            <a href="#contact" class="btn btn-sm" style="background: #0a0f17; color: #fff;" data-i18n="sch_book">Đăng ký</a>
+          </div>
+          <div class="schedule-row">
+            <div class="sch-time">18:00 – 19:00</div>
+            <div class="sch-name"><strong data-i18n="c1_title">Boxing Cơ Bản</strong><span>All Levels • Coach Nam</span></div>
+            <div class="sch-days">Mon – Sat</div>
+            <a href="#contact" class="btn btn-sm" style="background: #0a0f17; color: #fff;" data-i18n="sch_book">Đăng ký</a>
+          </div>
+          <div class="schedule-row">
+            <div class="sch-time">19:15 – 20:30</div>
+            <div class="sch-name"><strong data-i18n="c2_title">Boxing Nâng Cao</strong><span>Pad Work &amp; Sparring • Head Coach</span></div>
+            <div class="sch-days">Tue • Thu • Sat</div>
+            <a href="#contact" class="btn btn-sm" style="background: #0a0f17; color: #fff;" data-i18n="sch_book">Đăng ký</a>
+          </div>
+          <div class="schedule-row">
+            <div class="sch-time">06:00 – 21:00</div>
+            <div class="sch-name"><strong data-i18n="c3_title">Boxing PT 1-1</strong><span>By Appointment • Private Ring</span></div>
+            <div class="sch-days">Daily</div>
+            <a href="#contact" class="btn btn-sm" style="background: #0a0f17; color: #fff;" data-i18n="sch_book">Đăng ký</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coaches -->
+      <div class="tab-panel" id="panel-classes-coaches">
+        <div class="cards-3">
+          <div class="coach-card">
+            <div class="coach-visual"><span class="coach-role-pill">Head Coach</span></div>
+            <div class="coach-body">
+              <h3 data-i18n="coach1_title">HLV Trưởng</h3>
+              <p data-i18n="coach1_desc">Hơn 10 năm dẫn dắt võ sĩ chuyên nghiệp và xây dựng hệ thống giáo án Boxing chuẩn quốc tế.</p>
+            </div>
+          </div>
+          <div class="coach-card">
+            <div class="coach-visual"><span class="coach-role-pill">Boxing Coach</span></div>
+            <div class="coach-body">
+              <h3 data-i18n="coach2_title">HLV Kỹ Thuật</h3>
+              <p data-i18n="coach2_desc">Chuyên kèm sát người mới, chỉnh dáng đòn chuẩn xác và phát triển nhịp di chuyển bền bỉ.</p>
+            </div>
+          </div>
+          <div class="coach-card">
+            <div class="coach-visual"><span class="coach-role-pill">PT &amp; Conditioning</span></div>
+            <div class="coach-body">
+              <h3 data-i18n="coach3_title">HLV Thể Lực 1-1</h3>
+              <p data-i18n="coach3_desc">Thiết kế lộ trình tăng sức bền tim mạch, độ bùng nổ và cải thiện vóc dáng khoa học.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: EVENTS & MEDIA -->
+  <section class="section-dark" id="events">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow-line" data-i18n="sec2_eye">02 / Sự kiện &amp; Hình ảnh</div>
+          <h2 class="section-title" data-i18n="sec2_title">Sự kiện &amp; Media</h2>
+        </div>
+        <div class="pill-tabs" role="tablist">
+          <button class="pill-tab active" data-group="events" data-tab="upcoming" onclick="switchTab('events', 'upcoming')" data-i18n="tab_upcoming">Sự kiện sắp tới</button>
+          <button class="pill-tab" data-group="events" data-tab="media" onclick="switchTab('events', 'media')" data-i18n="tab_media">Media</button>
+        </div>
+      </div>
+
+      <div class="tab-panel active" id="panel-events-upcoming">
+        <div class="cards-2">
+          <div class="event-card featured">
+            <div>
+              <span class="event-pill" data-i18n="ev1_pill">Sự kiện nổi bật</span>
+              <h3 data-i18n="ev1_title">Cocky Buffalo Fight Night</h3>
+              <p data-i18n="ev1_desc">Đêm thi đấu Boxing chuyên nghiệp quy tụ các võ sĩ hàng đầu trong nước và quốc tế.</p>
+            </div>
+            <a href="#contact" class="btn btn-ice" style="align-self: flex-start;" data-i18n="ev1_cta">Xem thông tin sự kiện</a>
+          </div>
+          <div class="event-card">
+            <div>
+              <span class="event-pill" data-i18n="ev2_pill">Định kỳ hàng tháng</span>
+              <h3 data-i18n="ev2_title">Community Sparring &amp; Workshop</h3>
+              <p data-i18n="ev2_desc">Buổi giao lưu kỹ thuật Boxing mở rộng dành cho hội viên và cộng đồng yêu thích Quyền Anh.</p>
+            </div>
+            <a href="#contact" class="btn btn-ghost" style="align-self: flex-start;" data-i18n="ev2_cta">Đăng ký tham gia</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="panel-events-media">
+        <div class="cards-3">
+          <div class="media-card">
+            <div class="media-thumb"><div class="play-circle">▶</div></div>
+            <div class="media-body">
+              <h3 data-i18n="m1_title">Highlight Sự Kiện</h3>
+              <p data-i18n="m1_desc">Những khoảnh khắc bùng nổ trên võ đài và hậu trường giải đấu Cocky Buffalo.</p>
+            </div>
+          </div>
+          <div class="media-card">
+            <div class="media-thumb"><div class="play-circle">◎</div></div>
+            <div class="media-body">
+              <h3 data-i18n="m2_title">Album Ảnh Võ Đài</h3>
+              <p data-i18n="m2_desc">Thư viện ảnh chất lượng cao ghi lại các trận đấu và đêm Fight Night.</p>
+            </div>
+          </div>
+          <div class="media-card">
+            <div class="media-thumb"><div class="play-circle">▶</div></div>
+            <div class="media-body">
+              <h3 data-i18n="m3_title">Không Khí Phòng Tập</h3>
+              <p data-i18n="m3_desc">Các thước phim ngắn về buổi tập Boxing, pad work và cộng đồng hội viên.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CONTACT (ZALO + Instagram / Facebook / YouTube) -->
+  <section class="section-dark" id="contact" style="padding-top: 20px;">
+    <div class="container">
+      <div class="contact-shell">
+        <div>
+          <div class="eyebrow-line" data-i18n="sec3_eye">03 / Liên hệ</div>
+          <h2 class="section-title" data-i18n="sec3_title">Liên hệ &amp; Đặt lịch tập thử</h2>
+          <p style="color: var(--muted); margin-top: 12px; font-size: 14.5px; max-width: 430px;" data-i18n="sec3_desc">Nhắn trực tiếp qua Zalo hoặc để lại thông tin, đội ngũ HCMC sẽ liên hệ ngay.</p>
+
+          <ul class="info-list">
+            <li><strong data-i18n="addr_label">Địa chỉ:</strong> Quận 7, TP. Hồ Chí Minh</li>
+            <li><strong>Hotline:</strong> 0915.762.251 – 0986.274.222</li>
+            <li><strong data-i18n="hours_short">Giờ mở cửa:</strong> 06:00 – 21:00</li>
+          </ul>
+
+          <!-- Zalo Direct Chat for Vietnam -->
+          <div class="direct-chat-row">
+            <a href="https://zalo.me/0915762251" target="_blank" class="btn btn-zalo" data-i18n="chat_zalo">Chat trực tiếp qua Zalo</a>
+          </div>
+
+          <!-- Socials -->
+          <div class="social-row">
+            <a href="#" class="social-pill">Instagram</a>
+            <a href="#" class="social-pill">Facebook</a>
+            <a href="#" class="social-pill">YouTube</a>
+          </div>
+        </div>
+
+        <form class="form-box" onsubmit="event.preventDefault(); alert('Đã gửi đăng ký tới chi nhánh HCMC (demo).');">
+          <input type="text" data-i18n-placeholder="f_name" placeholder="Họ và tên của bạn" required />
+          <input type="tel" data-i18n-placeholder="f_phone" placeholder="Số điện thoại liên hệ" required />
+          <select>
+            <option>Boxing Cơ Bản / Fundamentals</option>
+            <option>Boxing Nâng Cao / Technical</option>
+            <option>Boxing PT 1-1</option>
+          </select>
+          <button type="submit" class="btn btn-ice" style="width: 100%; padding: 15px;" data-i18n="f_submit">Gửi đăng ký tập thử</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <a href="index.html" class="brand">
+          <img src="logo.png" alt="Cocky Buffalo" class="brand-logo" />
+          <span class="brand-text">
+            <span class="brand-name">Cocky Buffalo</span>
+            <span class="brand-sub">hcmc.cockybuffalo.com</span>
+          </span>
+        </a>
+        <ul class="footer-links">
+          <li><a href="#classes" data-i18n="nav_classes">Classes</a></li>
+          <li><a href="#events" data-i18n="nav_events">Sự kiện</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Liên hệ</a></li>
+          <li><a href="seoul.html">📍 Seoul Branch</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Cocky Buffalo — Ho Chi Minh City.</span>
+        <span>Instagram • Facebook • YouTube • Zalo</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="branch.js"></script>
+  <script>initBranchPage('hcmc', 'vi');</script>
+</body>
+</html>
